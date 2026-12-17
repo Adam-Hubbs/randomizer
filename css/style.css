@@ -48,6 +48,14 @@ ol, ul { padding: 0; list-style: none; }
 .wordmark .y { font: 700 2.1rem / 1 var(--display); letter-spacing: 0.01em; }
 .wordmark sup { font-size: 0.55em; color: var(--orange-2); vertical-align: super; margin-left: 1px; line-height: 0; }
 .wordmark .an { font: 600 1.05rem var(--display); letter-spacing: 0.22em; color: var(--soft); }
+.top-actions { display: flex; align-items: center; gap: 10px; }
+.reset-btn {
+  display: inline-flex; align-items: center; gap: 8px; height: 42px; padding: 2px 18px 0 14px; border-radius: 999px; background: transparent; border: 2px solid rgba(255, 255, 255, 0.7);
+  color: #fff; font: 700 1.1rem var(--display); letter-spacing: 0.1em; text-transform: uppercase; transition: background 0.2s, border-color 0.2s, transform 0.2s;
+}
+.reset-btn svg { width: 17px; height: 17px; margin-top: -2px; transition: transform 0.45s cubic-bezier(0.2, 1.4, 0.4, 1); }
+.reset-btn:hover { background: rgba(255, 255, 255, 0.16); border-color: #fff; }
+.reset-btn:hover svg { transform: rotate(-200deg); }
 .sound {
   display: grid; place-items: center; width: 42px; height: 42px; padding: 0; border-radius: 50%; background: transparent; border: 2px solid rgba(255, 255, 255, 0.7);
   transition: background 0.2s, transform 0.2s;
@@ -214,6 +222,25 @@ h1::after { content: ''; display: block; width: 104px; height: 4px; margin: 12px
   .slot .mark { width: 20px; height: 20px; }
 }
 
+/* ---------------- confirm dialog ---------------- */
+.confirm {
+  width: min(460px, calc(100vw - 32px)); padding: 30px 30px 26px; border: 1px solid var(--line); border-radius: 26px; color: #fff;
+  background: linear-gradient(160deg, var(--navy), var(--navy-2)); box-shadow: 0 30px 80px rgba(2, 12, 26, 0.7);
+}
+.confirm[open] { animation: dialog-in 0.35s cubic-bezier(0.2, 1.4, 0.3, 1); }
+.confirm::backdrop { background: rgba(4, 20, 40, 0.72); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+@keyframes dialog-in { from { opacity: 0; transform: translateY(20px) scale(0.94); } }
+.confirm h2 { font: 700 2.2rem / 1 var(--display); text-transform: uppercase; letter-spacing: 0.02em; }
+.confirm h2::after { content: ''; display: block; width: 64px; height: 3px; margin: 12px 0 14px; background: var(--orange-2); border-radius: 2px; }
+.confirm p { color: var(--soft); }
+.confirm-actions { display: flex; justify-content: flex-end; gap: 12px; margin-top: 24px; }
+.btn-solid {
+  padding: 8px 28px 6px; border-radius: 999px; border: 2px solid var(--orange); background: var(--orange); color: #fff; font: 700 1.25rem var(--display);
+  text-transform: uppercase; letter-spacing: 0.08em; box-shadow: 0 4px 0 #96501a; transition: background 0.2s, transform 0.15s, box-shadow 0.15s;
+}
+.btn-solid:hover { background: var(--orange-2); border-color: var(--orange-2); transform: translateY(-1px); }
+.btn-solid:active { transform: translateY(3px); box-shadow: 0 1px 0 #96501a; }
+
 /* ---------------- toast ---------------- */
 .toast {
   position: fixed; left: 50%; bottom: 24px; z-index: 70; display: flex; align-items: center; gap: 14px; padding: 12px 22px; border-radius: 999px; max-width: calc(100vw - 32px);
@@ -227,6 +254,7 @@ h1::after { content: ''; display: block; width: 104px; height: 4px; margin: 12px
 /* ---------------- small screens ---------------- */
 @media (max-width: 640px) {
   .topbar { padding: 10px 16px; }
+  .reset-btn { padding: 2px 14px 0 12px; font-size: 1rem; }
   .wordmark .an { letter-spacing: 0.16em; font-size: 0.95rem; }
   .banner { min-height: 170px; }
   .layout { padding: 22px 14px 40px; }

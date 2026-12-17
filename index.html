@@ -19,10 +19,16 @@
     <a class="wordmark" href="https://y2analytics.com/" target="_blank" rel="noopener" aria-label="Y² Analytics website">
       <span class="y">Y<sup>2</sup></span><span class="an">Analytics</span>
     </a>
+    <div class="top-actions">
+    <button class="reset-btn" id="reset" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><polyline points="3 4 3 9 8 9"/></svg>
+      <span>Reset</span>
+    </button>
     <button class="sound" id="sound" type="button" aria-pressed="true" aria-label="Mute sound effects">
       <svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg>
       <svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="22" y1="9" x2="16" y2="15"/><line x1="16" y1="9" x2="22" y2="15"/></svg>
     </button>
+    </div>
   </header>
 
   <section class="banner">
@@ -80,6 +86,17 @@
       </div>
     </section>
   </main>
+
+  <dialog class="confirm" id="confirm" aria-labelledby="confirm-title">
+    <form method="dialog">
+      <h2 id="confirm-title">Reset everything?</h2>
+      <p>This clears the line, who has been served, and any people you added or removed. Everyone goes back into the sample and you can shuffle again.</p>
+      <div class="confirm-actions">
+        <button class="btn-outline" type="submit" value="cancel" autofocus>Cancel</button>
+        <button class="btn-solid" type="submit" value="reset">Reset</button>
+      </div>
+    </form>
+  </dialog>
 
   <div class="toast" id="toast" role="status" aria-live="polite">
     <span id="toast-msg"></span>

@@ -9,8 +9,8 @@ uppercase headings, a banner of survey "data bars").
 1. **Sample frame:** everyone starts in. Click the **×** next to anyone who's out (there's an Undo), or type a
    name and press **Add**.
 2. **Shuffle:** one press, one time. Everyone is assigned a spot in line, revealed from the back of the line up
-   to **#1**. The order is saved the moment the button is pressed, so reloading the page can't re-roll it, and
-   there is no way to shuffle again.
+   to **#1**. The order is saved the moment the button is pressed, so reloading the page can't re-roll it. The only
+   way to shuffle again is the confirmed **Reset** button.
 3. **Next:** moves **Now serving** down the line (served spots get a check, the current spot is highlighted, and
    a progress bar fills). Each Next plays a service-bell chime. `→` or `Page Down` also works, so a
    presentation clicker can drive it. The speaker button in the top bar mutes sounds.
@@ -19,8 +19,9 @@ Progress is saved in the browser (`localStorage`), so a refresh keeps your place
 
 ## Starting over
 
-Open the page with `?reset` on the end of the URL (for example `https://<your-pages-url>/?reset`), or clear the
-site's data in your browser. That wipes the saved order and edits for that browser.
+Press **Reset** in the top bar and confirm. It clears the saved line, who has been served, and any people you
+added or removed, then puts everyone from `js/names.js` back in so you can shuffle again. (The sound on/off
+setting is kept.) Opening the page with `?reset` on the end of the URL does the same thing without the prompt.
 
 ## Who is in the line
 

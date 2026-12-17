@@ -267,6 +267,7 @@
   const addInput = $('#add-input');
   const live = $('#live');
   const toastEl = $('#toast');
+  const confirmDlg = $('#confirm');
 
   /* ---------------- toast ---------------- */
   let toastTimer = 0;
@@ -637,6 +638,7 @@
   document.addEventListener('keydown', (e) => {
     const t = e.target;
     if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA')) return;
+    if (confirmDlg.open) return;
     if (e.key === 'ArrowRight' || e.key === 'PageDown') { // works with presentation clickers too
       if (phase === 'live') { e.preventDefault(); doNext(); }
     }
@@ -651,6 +653,26 @@
   soundBtn.addEventListener('click', () => { Sound.set(!Sound.on); paintSound(); });
   document.addEventListener('pointerdown', () => Sound.unlock(), { passive: true });
   paintSound();
+
+  /* ---------------- reset everything ---------------- */
+  // Clears the saved line, progress and roster edits, then reloads to a fresh start.
+  // The sound on/off preference is kept.
+  $('#reset').addEventListener('click', () => {
+    hideToast();
+    Sound.pop();
+    if (typeof confirmDlg.showModal === 'function') confirmDlg.showModal();
+    else if (window.confirm('Reset everything? This clears the line and all progress.')) resetEverything();
+  });
+  confirmDlg.addEventListener('close', () => {
+    const choice = confirmDlg.returnValue;
+    confirmDlg.returnValue = '';
+    if (choice === 'reset') resetEverything();
+  });
+  function resetEverything() {
+    try { localStorage.removeItem(KEY); } catch (e) { /* ignore */ }
+    Sound.remove();
+    window.location.reload();
+  }
 
   /* ---------------- boot ---------------- */
   if (state.order) {

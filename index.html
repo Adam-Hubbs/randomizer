@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Y² Analytics · The Random Draw</title>
+  <meta name="description" content="A simple random sample of everyone at Y² Analytics. Shuffle once, then work down the line.">
+  <meta name="theme-color" content="#0e3658">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230e3658'/%3E%3Ctext x='30' y='45' font-family='Arial Narrow,Arial,sans-serif' font-size='40' font-weight='700' text-anchor='middle' fill='%23fff'%3EY%3C/text%3E%3Ctext x='47' y='28' font-family='Arial,sans-serif' font-size='20' font-weight='700' text-anchor='middle' fill='%23d16e26'%3E2%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Cabin:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-phase="edit">
+  <canvas id="confetti" aria-hidden="true"></canvas>
+
+  <header class="topbar">
+    <a class="wordmark" href="https://y2analytics.com/" target="_blank" rel="noopener" aria-label="Y² Analytics website">
+      <span class="y">Y<sup>2</sup></span><span class="an">Analytics</span>
+    </a>
+    <button class="sound" id="sound" type="button" aria-pressed="true" aria-label="Mute sound effects">
+      <svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg>
+      <svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="22" y1="9" x2="16" y2="15"/><line x1="16" y1="9" x2="22" y2="15"/></svg>
+    </button>
+  </header>
+
+  <section class="banner">
+    <div class="bars" id="bars" aria-hidden="true"></div>
+    <div class="banner-copy">
+      <p class="eyebrow">Simple random sample &middot; n = <b class="n-total">0</b></p>
+      <h1>The Random Draw</h1>
+      <p class="sub">Everyone at Y² gets a spot in line.</p>
+    </div>
+  </section>
+
+  <main class="layout">
+    <section class="left" aria-label="Now serving">
+      <div class="board" id="board" data-state="idle">
+        <span class="board-label" id="board-label">Now serving</span>
+        <div class="board-num" id="board-num" aria-hidden="true">--</div>
+        <div class="board-name" id="board-name" aria-hidden="true">Ready when you are</div>
+        <div class="progress" id="progress" hidden>
+          <div class="track"><i id="bar-fill"></i></div>
+          <p id="progress-text"></p>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="cta" id="shuffle" type="button">
+          <span>Shuffle</span>
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg></span>
+        </button>
+        <button class="cta" id="next" type="button" hidden>
+          <span id="next-label">Next</span>
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+        </button>
+        <p class="fineprint" id="fineprint">The order is final once you shuffle.</p>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="panel-title">
+      <div class="panel-head">
+        <h2 id="panel-title">Sample frame</h2>
+        <span class="n-pill">n = <b id="panel-n">0</b></span>
+      </div>
+
+      <div id="edit-view">
+        <p class="panel-hint">Remove anyone who&rsquo;s out and add anyone who&rsquo;s in. Then shuffle.</p>
+        <form class="add" id="add-form" autocomplete="off">
+          <label class="sr-only" for="add-input">Add a person</label>
+          <input id="add-input" type="text" maxlength="40" placeholder="Add a person&hellip;">
+          <button class="btn-outline" type="submit">Add</button>
+        </form>
+        <ul class="chips" id="chips"></ul>
+      </div>
+
+      <div id="line-view" hidden>
+        <ol class="slots" id="slots"></ol>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <span id="toast-msg"></span>
+    <button type="button" id="toast-action" hidden></button>
+  </div>
+  <p class="sr-only" id="live" role="status" aria-live="polite"></p>
+
+  <script src="js/names.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
